@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Tuotekehityksen ammattilainen</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --steel: #1a2332;
+    --steel-mid: #2d3f55;
+    --copper: #b5651d;
+    --copper-light: #d4843a;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --text: #1a2332;
+    --muted: #6b7a8d;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; letter-spacing: 0.02em; color: var(--steel); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--copper); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    background: var(--steel);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: var(--copper);
+    opacity: 0.08;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--copper-light);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    color: var(--cream);
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    color: var(--copper-light);
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: var(--copper);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--copper-light); transform: translateY(-2px); }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 6rem 6rem 4rem;
+    background: var(--cream-dark);
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .stat { border-left: 3px solid var(--copper); padding-left: 1.2rem; }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem; color: var(--steel);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* SECTIONS */
+  section { padding: 6rem 6rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--copper); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.2;
+    color: var(--steel);
+    margin-bottom: 3rem;
+  }
+
+  /* EXPERTISE */
+  #osaaminen { background: var(--cream); }
+  .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .expertise-card {
+    background: white;
+    padding: 2rem;
+    border-top: 3px solid var(--copper);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .expertise-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,35,50,0.1); }
+  .expertise-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .expertise-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--steel); margin-bottom: 0.8rem; }
+  .expertise-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  /* PROJECTS */
+  #projektit { background: var(--steel); }
+  #projektit .section-label { color: var(--copper-light); }
+  #projektit .section-title { color: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .project-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2.5rem;
+    transition: background 0.2s;
+  }
+  .project-card:hover { background: rgba(255,255,255,0.09); }
+  .project-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--copper-light); margin-bottom: 1rem;
+    border: 1px solid var(--copper);
+    padding: 0.2rem 0.7rem;
+  }
+  .project-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: 0.8rem; }
+  .project-card p { font-size: 0.9rem; color: rgba(245,240,232,0.65); line-height: 1.7; }
+  .project-result { margin-top: 1.5rem; font-size: 0.85rem; font-weight: 500; color: var(--copper-light); }
+
+  /* CONTACT */
+  #yhteystiedot { background: var(--cream-dark); text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner p { font-size: 1.1rem; color: var(--muted); margin-bottom: 3rem; line-height: 1.8; }
+  .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    border: 1.5px solid var(--steel);
+    color: var(--steel); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+  }
+  .contact-link:hover { background: var(--steel); color: var(--cream); }
+  .contact-link.primary { background: var(--copper); border-color: var(--copper); color: var(--cream); }
+  .contact-link.primary:hover { background: var(--copper-light); border-color: var(--copper-light); }
+
+  footer {
+    background: var(--steel); color: rgba(245,240,232,0.4);
+    text-align: center; padding: 2rem;
+    font-size: 0.8rem; letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 2rem; }
+    .hero-right { padding: 3rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-title { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-desc { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-cta { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Etunimi Sukunimi</div>
+  <ul class="nav-links">
+    <li><a href="#osaaminen">Osaaminen</a></li>
+    <li><a href="#projektit">Projektit</a></li>
+    <li><a href="#yhteystiedot">Yhteystiedot</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Tuotekehitys · Teollisuus · Valmistus</p>
+    <h1 class="hero-name">Etunimi<br>Sukunimi</h1>
+    <p class="hero-title">Senior Product Developer</p>
+    <p class="hero-desc">
+      Yli kymmenen vuoden kokemus teollisuuden tuotekehityksestä — ideoista toimiviksi tuotteiksi. 
+      Erikoistunut prosessien optimointiin, tiimien johtamiseen ja kustannustehokkaaseen innovointiin.
+    </p>
+    <a href="#yhteystiedot" class="hero-cta">Ota yhteyttä</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Vuotta kokemusta</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">25+</div>
+        <div class="stat-label">Projektia viety läpi</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Toimialaa</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">5M€</div>
+        <div class="stat-label">Säästöjä tuotettu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OSAAMINEN -->
+<section id="osaaminen">
+  <p class="section-label">Mitä teen</p>
+  <h2 class="section-title">Ydinosaaminen</h2>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <div class="expertise-icon">⚙️</div>
+      <h3>Tuotekehitys</h3>
+      <p>Tuotteen koko elinkaari konseptista sarjatuotantoon. Tekninen suunnittelu, prototyypit ja testaus teollisuusympäristössä.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">📐</div>
+      <h3>Prosessikehitys</h3>
+      <p>Valmistusprosessien optimointi, lean-menetelmät ja jatkuva parantaminen. Laatu ja kustannustehokkuus tasapainossa.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">👥</div>
+      <h3>Tiimin johtaminen</h3>
+      <p>Monialaisten tiimien ohjaaminen kohti yhteistä tavoitetta. Sidosryhmäyhteistyö asiakkaiden ja alihankkijoiden kanssa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJEKTIT -->
+<section id="projektit">
+  <p class="section-label">Kokemusta käytännöstä</p>
+  <h2 class="section-title">Keskeisiä projekteja</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-tag">Tuotekehitys</span>
+      <h3>Uuden tuotesarjan lanseeraus</h3>
+      <p>Johdin uuden teollisuuskomponenttisarjan kehityksen alusta loppuun. Koordinoin suunnittelu-, testaus- ja tuotantotiimit yhteen aikatauluun.</p>
+      <p class="project-result">→ Lanseerattu 3 kk aikataulusta edellä, 15 % alle budjetin</p>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">Prosessioptiminti</span>
+      <h3>Tuotantolinjan uudistus</h3>
+      <p>Analysoin ja uudelleensuunnittelin valmistuslinjan pullonkaulat. Toteutin lean-periaatteiden mukaisen layoutmuutoksen.</p>
+      <p class="project-result">→ Tuottavuus kasvoi 30 %, hukka väheni 40 %</p>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">Innovaatio</span>
+      <h3>Materiaalikehityshanke</h3>
+      <p>Tutkin ja validoin vaihtoehtoisen materiaalin, joka täyttää tekniset vaatimukset merkittävästi edullisemmin.</p>
+      <p class="project-result">→ Materiaalikustannukset laskivat 22 %</p>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">Yhteistyö</span>
+      <h3>Asiakasräätälöity ratkaisu</h3>
+      <p>Kehitin yhteistyössä avainasiakkaan kanssa räätälöidyn tuotteen, joka vastasi heidän erityisvaatimuksiinsa.</p>
+      <p class="project-result">→ Johti pitkäaikaiseen kumppanuussopimukseen</p>
+    </div>
+  </div>
+</section>
+
+<!-- YHTEYSTIEDOT -->
+<section id="yhteystiedot">
+  <div class="contact-inner">
+    <p class="section-label">Otetaan yhteyttä</p>
+    <h2 class="section-title">Kiinnostuitko?</h2>
+    <p>
+      Etsin uusia haasteita teollisuuden tuotekehityksen parissa. 
+      Olen avoin keskustelemaan sopivista mahdollisuuksista — ota rohkeasti yhteyttä!
+    </p>
+    <div class="contact-links">
+      <a href="mailto:nimi@email.fi" class="contact-link primary">✉ Lähetä sähköposti</a>
+      <a href="https://linkedin.com/in/sinunprofiili" class="contact-link" target="_blank">LinkedIn-profiili</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Etunimi Sukunimi · Tuotekehityksen ammattilainen</p>
+</footer>
+
+</body>
+</html>
